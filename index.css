@@ -1,0 +1,761 @@
+/* 整體頁面樣式 */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif; /* 使用 Roboto 字體 */
+    background-color: #f5f5dc; /* 米色背景 */
+    color: #ccc9c9;
+    padding-top: 60px; /* 留給固定導航欄空間 */
+}
+
+
+/* 主視覺圖片區域 (Homepage) */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* 讓圖片滿版 */
+    background-image: url("./image/rest.jpg"); /* 將圖片路徑放在這裡 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.hero {
+    position: relative;
+    height: 100vh;
+    background: url("./image/homepage.png") center center / cover no-repeat;
+    background-attachment: fixed; /* 這行超重要 */
+  }
+  .photo-block img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    background-attachment: fixed; /* 讓照片不跟著動 */
+  }
+  .container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300;
+    color: #2c2c2c;
+  }
+  
+  .container p {
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+  
+  #the-building .text-block {
+  padding-bottom: 20px;
+  width: 50%; /* 只佔左半邊 */
+  margin-left: 0;
+  margin-right: auto;
+  overflow-y: auto;
+  max-height: 60vh; /* 控制滾動範圍 */
+  padding-right: 20px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333;
+  scroll-behavior: smooth;
+}
+  
+  .title {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: #444;
+    margin-bottom: 20px;
+  }
+  .slogan {
+    font-family: 'Playfair Display', serif;  /* 優雅襯線字體 */
+    font-size: 40px;                          /* 適中的大字，適合標語 */
+    text-align: left; 
+    font-weight: 700;                         /* 粗體，有力量感 */
+    letter-spacing: 0.12em;                   /* 拉寬字距，顯得高級 */
+    color: #ffffff;                           /* 深灰黑，更柔和且有質感 */
+    margin: 30px 0;                           /* 上下留白 */
+    line-height: 1.8;                         /* 行距拉開，閱讀舒服 */
+  }
+  
+  
+  
+    
+  
+  body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto; /* ✅ 不要固定 100%，讓內容可撐開 */
+    overflow-x: hidden; /* ✅ 禁止橫向滑動，但允許垂直滑動 */
+    font-family: 'Playfair Display', serif;
+    background: url('your-background-image.jpg') no-repeat center center/cover;
+  }
+  
+  /* 背景黑色半透明層 */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh; /* ✅ 避免被內容撐開，維持視覺高度 */
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+  }
+  
+  /* 中央動畫文字 */
+  .text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 6vw;
+    color: rgb(30, 26, 26);
+    letter-spacing: 0.2em;
+    cursor: default;
+    user-select: none;
+    transition: transform 0.3s ease;
+    z-index: 2;
+    position: relative;
+  }
+  
+
+  .text-container span,
+  .vertical-line {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards;
+  }
+  
+  .text-container span:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+  .text-container span:nth-child(2) {
+    animation-delay: 0.6s;
+  }
+  .text-container span:nth-child(3) {
+    animation-delay: 1.0s;
+  }
+  
+  .vertical-line {
+    width: 5px;
+    height: 0; /* 起始長度為 0，動畫拉長 */
+    background-color: white;
+    margin-top: 20px;
+    animation: growLine 1s 1.4s forwards;
+  }
+  .text-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.2em;
+    font-size: 6vw;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 0.15em;
+    font-family: 'Playfair Display', serif;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+  
+  .text-container span {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0.5) translateY(80px) rotateX(90deg);
+  }
+  
+  
+  /* 動畫效果 */
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes growLine {
+    to {
+      height: 200px;
+    }
+  }
+  /* 品牌故事區塊 - 左右排版與動畫效果 */
+/* 品牌故事區塊 - 左右排版與動畫效果 */
+#the-building {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 5%;
+  background: url("./image/forest.png") center center / cover no-repeat;
+  min-height: 100vh;
+  gap: 60px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+#the-building .left-column {
+  flex: 1;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0.5;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+#the-building .left-column.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+#the-building .right-column {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+#the-building .right-column.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+#the-building .right-column img {
+  width: 80%;
+  height: auto;
+  max-width: 600px; /* 限制最大寬度 */
+  transition: all 0.3s ease;
+
+}
+.container.text-block.active{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+#the-building .title {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+#the-building .subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: #ccc;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+#the-building .slogan {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: white;
+  margin: 20px 0;
+  line-height: 1.8;
+  text-align: left;
+}
+
+#the-building .text-block {
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  color: white;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+/* 動畫效果 */
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes growLine {
+    to {
+      height: 200px;
+    }
+  }
+
+
+/* 新增：白色底塊區域（縮邊、黑灰文字） */
+#the-building .white-box {
+  width: 90%;
+  
+  background: white;
+  padding: 40px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.7;
+  font-family: 'Roboto', sans-serif;
+  min-height: 300px;
+  margin: 40px auto 0 auto; /* 減少上邊距讓白塊靠近上方 */
+}
+
+#the-building .white-box p {
+  margin-bottom: 20px;
+  color: #444;
+}
+
+/* 進場動畫（滾動觸發） */
+@media (prefers-reduced-motion: no-preference) {
+  .aos-init:not(.aos-animate) {
+    opacity: 1;
+    transform: translateY(300px);
+  }
+
+ 
+}
+#contact {
+  background-color: #f5b7b1; /* 背景色：粉膚色，可自行改成深藍等色 */
+  padding: 80px 20px;
+  font-family: 'Playfair Display', serif;
+  color: #f3f0f0;
+}
+
+#contact h2 {
+  font-size: 36px;
+  text-align: center;
+  color: #faf6f6;
+  margin-bottom: 10px;
+}
+
+#contact p {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #fefcfc;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #888;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background: #6D8099;
+  color: #fff;
+  padding: 14px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+  background-color: #333;
+  transform: translateY(-2px);
+}
+
+
+.submit-btn:hover {
+  background-color: #2e3e55;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  form {
+    padding: 30px 20px;
+  }
+
+  #contact h2 {
+    font-size: 28px;
+  }
+
+  #contact p {
+    font-size: 16px;
+  }
+}
+
+
+/* 視覺層疊效果 */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(83, 83, 83, 0.1); /* 透明黑色遮罩層 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.floating-button {
+  position: fixed;
+  top: 50%;
+  right: 20px; /* 靠右側 20px */
+  transform: translateY(-50%); /* 垂直置中 */
+  background-color: #111;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 50px; /* 圓角 */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  z-index: 999; /* 不被其他元素蓋住 */
+}
+
+.floating-button:hover {
+  background-color: #333;
+  transform: translateY(-50%) scale(1.05);
+}
+.floating-text {
+  position: fixed;
+  top: 50%;
+  right: 90px; /* 比按鈕多一點距離 */
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #444;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  z-index: 998;
+}
+
+
+/* 按鈕樣式 */
+.hero-buttons {
+    display: flex;
+    gap: 30px;
+}
+
+.hero-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    background-color: #6D7F99; /* 偶紫色 */
+    color: rgb(162, 161, 161);
+    font-family: 'Playfair Display', serif; /* 使用 Playfair Display 字體 */
+    border: none;
+    border-radius: 50px; /* 圓角 */
+    cursor: pointer;
+    transition: all 0.3s ease; /* 平滑過渡效果 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 輕微陰影 */
+}
+
+.hero-btn:hover {
+    background-color: #121212; /* 懸停時變深紫色 */
+    transform: translateY(-3px); /* 按鈕微微上升 */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* 增強陰影 */
+}
+
+.hero-btn:active {
+    transform: translateY(2px); /* 點擊時稍微下沉 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 減弱陰影 */
+}
+/* 文字樣式 */
+.hero-text {
+    font-family: 'Playfair Display', serif; /* 使用優雅的字體 */
+    font-size: 48px;  /* 設置字體大小為大字 */
+    color: white;  /* 白色字體 */
+    font-weight: bold;
+    margin: 0;
+}
+
+.choice-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 60px 40px;
+}
+
+.left-image-area img {
+  width: 400px;
+  height: auto;
+  display: none; /* 預設隱藏 */
+}
+
+.right-question-area {
+  max-width: 400px;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+}
+
+.right-question-area button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 40px;
+  background-color: #6D8099;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.right-question-area button:hover {
+  background-color: #4a5e73;
+}
+
+/* 顯示圖片時用 */
+.show {
+  display: block !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* 導航欄樣式 */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #6D8099 /* 深色背景 */
+    color: #d3d3d3;
+    z-index:  1000;
+    padding: 20px 0;
+}
+
+.navbar .logo a {
+    text-decoration: none;
+    color: #6D8099;
+    font-size: 30px;
+    font-weight: bold;
+    margin-left: 40px;
+    font-family: 'Playfair Display', serif; /* 使用 Playfair Display 字體 */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 40px;
+    padding: 0;
+}
+
+nav ul li {
+    margin-right: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #b7bcc0;
+    font-size: 18px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: #30558e;
+    transform: translateY(-2px);
+}
+
+nav ul li a.active {
+    color: #4a637f;
+}
+
+/* 每個頁面區域樣式 */
+.page {
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+[data-aos="fade-left"] {
+  transform: translateX(300px); /* ✅ 進場前的位置 */
+  opacity: 0;
+  transition-property: transform, opacity;
+  transition-duration: 1s;
+}
+
+[data-aos="fade-left"].aos-animate {
+  transform: translateX(0); /* ✅ 進場後的位置 */
+  opacity: 1;
+}
+
+
+/*頁面高度＊/
+
+/* 其他頁面背景顏色 */
+#the-building {
+    background-color: #ffffff; /* 淺灰色 */
+    position: relative;
+    width: 100%;
+    height: 100vh; /* 讓圖片滿版 */
+    background-image: url("./image/forest.png"); /* 將圖片路徑放在這裡 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#buy-adventure {
+    background-color: #5B687A/* 灰藍色 */
+}
+
+
+#rent-adventure {
+    background-color: #1D2737; /* 淺紅色 */
+}
+
+#doukey {
+    background-color: #ffffff; /* 淺灰色 */
+}
+
+#location {
+    background-color: #ffffff; /* 淺藍色 */
+}
+
+#public-facility {
+    background-color: #ffffff; /* 淺黃色 */
+}
+
+#contact {
+    background-color: #1D2737; /* 淺粉色 */
+}
+
+h1, h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif; /* 使用 Playfair Display 字體 */
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.feedback-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.feedback-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 圖片樣式 */
+img {
+    max-width: 100%;  /* 讓圖片寬度自適應 */
+    height: auto;     /* 保持圖片的高寬比例 */
+    display: block;
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 200%;
+        overflow-x: hidden;
+      }
+      
+      .parallax {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+      }
+      
+      .layer {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      
+      /* 各層設定背景圖片 */
+      .background {
+        background-image: url('"./image/1.jpg"');
+        z-index: 1;
+      }
+      
+      .middle {
+        background-image: url('./image/rest.jpg');
+        z-index: 2;
+      }
+      
+      .foreground {
+        background-image: url("./image/test.png");
+        z-index: 3;
+      }
+      
+      /* 後面內容 */
+      .content {
+        background-color: white;
+        padding: 50px;
+      }
