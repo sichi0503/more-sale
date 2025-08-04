@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雙寓投資組合 規劃你的財富</title>
+  <div class="floating-text">More'開發品牌！</div>
+  <a href="file:///Users/sichi/more%20%E4%B8%BB%E8%A6%96%E8%A6%BA/index.html#comfort" class="floating-button" target="_blank">了解更多</a>
+
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="contact.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+  /* 商品總容器：三欄六等分 */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* 每個商品卡片外觀 */
+  .product-grid .item {
+    background: #ffffff;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product-grid .item:hover {
+    transform: translateY(-6px);
+  }
+
+  /* 圖片設定 */
+  .product-grid .item img {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+
+  /* 商品組合名稱 */
+  .combo-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #2c2c2c;
+  }
+
+  /* 質感按鈕 */
+  .add-button {
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(to right, #4a637f, #6d8099);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .add-button:hover {
+    background: #2e3f54;
+    transform: scale(1.05);
+  }
+</style>
+
+</head>
+<body>
+  <!-- 導航欄 -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <a href="#">Investment housing</a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#the-building">The building</a></li>
+          <li><a href="#buy-adventure">Buy Adventure</a></li>
+          <li><a href="#rent-adventure">Rent Adventure</a></li>
+          <li><a href="#roomtype">Roomtype</a></li>
+          <li><a href="#doukey">Doukey</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#public-facility">Public Facility</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主視覺首頁 -->
+  <section class="hero" id="home">
+    <div class="hero-overlay" data-aos="fade">
+      <div class="text-container" id="text">
+        <span>M</span>
+        <span>O,</span>
+        <span>RÈ</span>
+        <div class="vertical-line" id="line"></div>
+      </div>
+      <div class="hero-buttons">
+        <button class="hero-btn" id="buyerBtn">Buyer</button>
+        <button class="hero-btn" id="renterBtn">Renter</button>
+        <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('buyerBtn').addEventListener('click', function () {
+      document.getElementById('buy-adventure').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('renterBtn').addEventListener('click', function () {
+      document.getElementById('rent-adventure').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌故事區塊 -->
+  <section id="the-building" class="page">
+  <div class="left-column" data-aos="fade-up"data-aos-offset="300">
+    <div class="title">墨瑞</div>
+    <div class="subtitle">雙寓投資組合 規劃你的財富</div>
+    <div class="slogan">One for self,<br>One for spreading love.</div>
+    <div class="text-block" data-aos="fade-up"data-aos-offset="300">
+      <p>內文段落...</p>
+    </div>
+    <div class="text-block" data-aos="fade-up">
+      <p>內文段落...</p>
+    </div>
+  </div>
+<div class="white-box" data-aos="fade-up" data-aos-offset="300">
+  <p>一戶自住，一戶傳愛</p>
+  <p>墨瑞不僅提供居住，更引領一場共好共榮的城市革新。</p>
+  <canvas id="connectionCanvas" style="width: 100%; height: 300px; display: block;"></canvas>
+
+<script>
+  const canvas = document.getElementById('connectionCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = 300;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let mouseX = window.innerWidth / 2;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const centerY = canvas.height / 2;
+    const baseRadius = 50;
+    const maxOffset = 80;
+
+    const centerX1 = canvas.width / 3;
+    const centerX2 = canvas.width * 2 / 3;
+
+    const distFactor = Math.abs(mouseX - canvas.width / 2) / (canvas.width / 2);
+    const radiusOffset = 10 * (1 - distFactor);
+    const radius = baseRadius + radiusOffset;
+
+    const connectLineOpacity = 0.3 + 0.7 * (1 - distFactor);
+
+    // 畫兩個細圓
+    ctx.beginPath();
+    ctx.arc(centerX1, centerY, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#111010';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(centerX2, centerY, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#111010';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // 中間連線（貝茲曲線）
+    ctx.beginPath();
+    ctx.moveTo(centerX1 + radius, centerY);
+    ctx.bezierCurveTo(
+      canvas.width / 2, centerY - 80 * (1 - distFactor),
+      canvas.width / 2, centerY + 80 * (1 - distFactor),
+      centerX2 - radius, centerY
+    );
+    ctx.strokeStyle = `rgba(120,120,120,${connectLineOpacity})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+</script>
+
+</div><div class="right-column" data-aos="fade-left" data-aos-offset="300">
+  <img src="./image/3d.png" alt="立體">
+</div>
+
+  </div>
+  
+</section>
+
+    <div class="container" >
+      <div class="text-block" data-aos="fade-up"data-aos-offset="100">
+        <p>在城市的脈動中，真正的價值，不只是擁有一座房子，而是與這座城市共生、共榮，留下可以傳承的印記。MORÉ（墨瑞·雙璽），源自對美好生活的追求，更承載著一份對未來的深刻承諾。</p>
+        <p>我們首創雙璽制住宅模式：每位擁有者購置雙戶，一戶自住，一戶出租給年輕世代，由政府租金補助支持，讓資產穩健成長，同時也讓夢想在城市中生根。</p>
+      </div>
+      <div class="text-block" data-aos="fade-up" data-aos-offset="100">
+        <p>在MORÉ，每一個空間，不只是生活的容器，更是兩代人彼此成就的舞台。每一份投資，不只是金額的累積，更是為城市、為家族，種下的未來印記。</p>
+        <p>雙璽，不僅是雙倍的保障，更是雙倍的榮耀。在穩定、安居與共享並行，收益與責任同在的時代，我們相信：真正長久的價值，是在共好之中誕生的。</p>
+        <p>一戶自住，一戶傳愛。墨瑞雙璽，締造新時代的理想居所。</p>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <!-- Roomtype區塊 -->
+<div style="display: flex; justify-content: center; gap: 40px; margin-top: 40px; flex-wrap: wrap; font-family: 'Playfair Display', serif;">
+
+  <!-- 房型 A -->
+   
+  <div style="position: relative; width: 320px; height: 640px; overflow: hidden; margin-top: 220px;">
+
+    
+    <img src="./image/interior.png" alt="房型A" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;">
+    
+    <!-- 漸層背景 -->
+    <div class="overlay" style="
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(255,255,255,0.9), transparent);
+      opacity: 0; transition: opacity 0.4s ease; z-index: 1;
+    "></div>
+
+   <div class="caption" style="
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 25px;
+  text-align: center;
+  width: 85%;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+">
+  <span style="display: block; font-size: 35px; font-weight: 700; margin-bottom: 8px; color: #ffffff;">
+    自住價格。
+  </span>
+  <span>兩房兩廳：1000w</span><br>
+  <span>三房兩廳：1500w</span><br>
+  <span>三房三廳樓中樓：2500w</span>
+</div>
+
+
+
+  <!-- 房型 B（已調整） -->
+  <div style="position: relative; width: 320px; height: 640px; overflow: hidden; margin-left: 0; margin-right: auto;">
+</div>
+
+    <img src="./image/interior.png" alt="房型Ｂ" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;">
+    
+    <!-- 漸層背景 -->
+    <div class="overlay" style="
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(255,255,255,0.9), transparent);
+      opacity: 0; transition: opacity 0.4s ease; z-index: 1;
+    "></div>
+
+    <!-- 文字說明 -->
+<div class="caption" style="
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 2;
+  color: #6e6e70;
+  font-size: 18px;
+  text-align: center;
+  width: 80%;
+  font-family: 'Playfair Display', serif; /* ✅ 優雅字體 */
+  font-weight: 600; /* ✅ 建議也加粗，更好看 */
+  letter-spacing: 0.05em; /* ✅ 拉字距更高級 */
+">
+  出租：三種房型。
+  兩房兩廳：750w
+  三房兩廳：1000w
+  三房三廳樓中樓：1800w
+</div>
+
+  </div>
+
+  <!-- 房型 C（已調整） -->
+  <div style="position: relative; width: 320px; height: 640px; overflow: hidden; margin-top: 220px;">
+    <img src="./image/interior.png" alt="房型C" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;">
+    <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(255,255,255,0.9), transparent); opacity: 0; transition: opacity 0.4s ease; z-index: 1;"></div>
+    <div class="caption" style="
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 25px;
+  text-align: center;
+  width: 85%;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+">
+  <span style="display: block; font-size: 35px; font-weight: 700; margin-bottom: 8px; color: #ffffff;">
+    出租價格（優惠）
+  </span>
+  <span>兩房兩廳：750w</span><br>
+  <span>三房兩廳：1000w</span><br>
+  <span>三房三廳樓中樓：1800w</span>
+</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Script 放最下面 -->
+<script>
+  document.querySelectorAll('.overlay').forEach((overlay, index) => {
+    const card = overlay.parentElement;
+    const img = card.querySelector('img');
+    const caption = card.querySelector('.caption');
+    card.addEventListener('mouseenter', () => {
+      overlay.style.opacity = '1';
+      caption.style.opacity = '1';
+      caption.style.transform = 'translateX(-50%) translateY(0)';
+      img.style.transform = 'scale(1.02)';
+    });
+    card.addEventListener('mouseleave', () => {
+      overlay.style.opacity = '0';
+      caption.style.opacity = '0';
+      caption.style.transform = 'translateX(-50%) translateY(20px)';
+      img.style.transform = 'scale(1)';
+    });
+  });
+</script>
+
+  </div>
+</div>
+<style>
+  .room-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .room-card img {
+    width: 320px;
+    height: 640px;
+    border-radius: 0;
+    transition: transform 0.3s ease;
+    display: block;
+  }
+
+  .room-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(255,255,255,0.95), transparent);
+    color: #222;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    .top: 0;
+    height: 100%;
+
+  }
+
+  .room-card:hover .room-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .room-card:hover img {
+    transform: scale(1.02);
+  }
+</style>
+
+  </div>
+</section>
+    
+    <h1>Choose Your Combination</h1>
+    <div class="product-grid" id="productGrid"></div>
+
+  <div class="cart">
+    <h2>Shopping Cart</h2>
+    <ul id="cartList"></ul>
+    <p><strong>Total: $<span id="totalPrice">0</span></strong></p>
+  </div>
+  <!-- 容器 -->
+<div class="iframe-row">
+  <iframe title="Speckle" src="https://app.speckle.systems/projects/9401d58919/models/21463e737b" width="100%" height="400" frameborder="0"></iframe>
+  <iframe title="Speckle" src="https://app.speckle.systems/projects/9604f73d22/models/693e525c1d" width="100%" height="400" frameborder="0"></iframe>
+  <iframe title="Speckle" src="https://app.speckle.systems/projects/3bc5351052/models/2463e8545b" width="100%" height="400" frameborder="0"></iframe>
+</div>
+
+<!-- CSS：放入你的 <style> 裡 -->
+<style>
+  .iframe-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+    flex-wrap: wrap; /* ✅ 畫面太小會換行 */
+  }
+
+  .iframe-row iframe {
+    flex: 1 1 30%;     /* 自動寬度，最多三等分 */
+    min-width: 300px;  /* 最小寬度避免太小 */
+    max-width: 400px;  /* 最大寬度限制 */
+    height: 400px;
+    border: none;
+    border-radius: 0; 
+  }
+</style>
+
+  
+    
+  </section>
+
+  <!-- 買房優勢 -->
+  <section id="buy-adventure" class="page buy-adventure">
+    <section class="buy-rent-container">
+<img src="./image/buy.png" class="buy-image" id="RentImage" alt="買圖">
+<h2>Buy Adventure</h2>
+
+  </div>
+</section>
+
+    
+  </section>
+
+  <!-- 租房優勢 -->
+  <section id="rent-adventure" class="page rent-adventure">
+    <h2>Rent Adventure</h2>
+    <img src="./image/rent.png" class="rent-image" id="RentImage" alt="租圖">
+  </section>
+
+  <!-- 雙鑰匙 -->
+  <section id="doukey" class="page doukey">
+    <h2>Doukey</h2>
+    <p>Doukey雙鑰匙系統。</p>
+ <section class="choice-section">
+  <div class="left-image-area">
+   <img src="./image/privacy.png" id="imagePrivacy" class="show" alt="隱私圖片">
+<img src="./image/close.png" id="imageClose" class="hidden" alt="親近圖片">
+
+  </div>
+
+  <div class="right-question-area">
+    <h2>你想要與您的房客保持隱私嗎？</h2>
+    <button id="btnPrivacy">Yes, keep privacy</button>
+    <button id="btnClose">No, keep close</button>
+    <script>
+  const btnPrivacy = document.getElementById("btnPrivacy");
+  const btnClose = document.getElementById("btnClose");
+  const imgPrivacy = document.getElementById("imagePrivacy");
+  const imgClose = document.getElementById("imageClose");
+
+  btnPrivacy.addEventListener("click", () => {
+    imgPrivacy.classList.add("show");
+    imgPrivacy.classList.remove("hidden");
+    imgClose.classList.add("hidden");
+    imgClose.classList.remove("show");
+  });
+
+  btnClose.addEventListener("click", () => {
+    imgClose.classList.add("show");
+    imgClose.classList.remove("hidden");
+    imgPrivacy.classList.add("hidden");
+    imgPrivacy.classList.remove("show");
+  });
+</script>
+
+  </div>
+</section>
+
+
+  
+  <!-- 公共設施 -->
+ <div class="scroll-container">
+  <div class="scroll-track">
+    <img src="./image/spa.png" alt="SPA">
+    <img src="./image/yoga.png" alt="Yoga">
+    <img src="./image/coffe.png" alt="Cafe">
+    <img src="./image/spa.png" alt="SPA Clone">
+    <img src="./image/yoga.png" alt="Yoga Clone">
+    <img src="./image/coffe.png" alt="Cafe Clone">
+  </div>
+</div>
+<!-- 公共設施 -->
+<section id="public-facility" class="page public-facility">
+  <h2>Public Facility</h2>
+  <div class="scroll-banner">
+    <div class="scroll-track">
+      <img src="./image/spa.png" alt="SPA">
+      <img src="./image/yoga.png" alt="Yoga">
+      <img src="./image/coffe.png" alt="Cafe">
+    </div>
+  </div>
+</section>
+
+<!-- 地點 -->
+<section id="location" class="page location">
+  <h2>Location</h2>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14657.003746476195!2d120.503556!3d24.118806!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1szh-TW!2stw!4v1714825263000!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <p>508彰化縣和美鎮</p>
+  <p>如果你喜歡墨瑞，也擁有一塊適合退休的閒置土地都會區一小時</p>
+
+  <!-- 質感按鈕 -->
+  <a href="file:///Users/sichi/more%20%E4%B8%BB%E8%A6%96%E8%A6%BA/index.html#comfort" class="button" target="_blank">了解更多</a>
+</section>
+
+
+
+<style>
+.scroll-banner {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.scroll-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 30s linear infinite;
+}
+
+.scroll-track img {
+  width: 600px;
+  height: 400px;
+  object-fit: cover;
+  margin-right: 10px;
+  flex-shrink: 0;
+  border-radius: 0; /* ✅ 無圓角 */
+  box-shadow: none; /* ✅ 無陰影 */
+}
+
+/* 從右到左滾動動畫 */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+</style>
+
+
+  <!-- 聯絡我們 -->
+  <section id="contact" class="page contact">
+    <h2>聯絡我們</h2>
+    <p>請填寫以下表單，並提交您的問題或意見。</p>
+    <form action="submit_form.php" method="POST">
+      <div class="form-group">
+        <label for="name">姓名</label>
+        <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+      </div>
+      <div class="form-group">
+        <label for="email">電子郵件</label>
+        <input type="email" id="email" name="email" required placeholder="請輸入您的電子郵件">
+      </div>
+      <div class="form-group">
+        <label for="phone">電話號碼</label>
+        <input type="tel" id="phone" name="phone" placeholder="請輸入您的電話號碼">
+      </div>
+      <div class="form-group">
+        <label for="message">留言內容</label>
+        <textarea id="message" name="message" required placeholder="請輸入您的留言內容"></textarea>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="submit-btn">提交</button>
+      </div>
+    </form>
+  </section>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const left = document.querySelector('#the-building .left-column');
+    const right = document.querySelector('#the-building .right-column');
+    if (left) observer.observe(left);
+    if (right) observer.observe(right);
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // ✅ 初始化 AOS
+    AOS.init({
+      duration: 1000,
+      once: false
+    });
+
+    // ✅ Hero 動畫
+    gsap.to(".text-container span", {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      rotateX: 0,
+      ease: "back.out(1.7)",
+      stagger: 0.12,
+      duration: 1.2
+    });
+
+    // ✅ Hero 滑鼠浮動效果
+    const textContainer = document.getElementById('text');
+    if (textContainer) {
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 30;
+        const y = (e.clientY / window.innerHeight - 0.5) * 30;
+        textContainer.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+      });
+    }
+
+    // ✅ Hero 垂直線隨捲動延伸
+    const line = document.getElementById('line');
+    if (line) {
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        line.style.height = 200 + scrollY * 0.5 + 'px';
+      });
+    }
+
+    // ✅ 商品產生器
+    const products = [
+      { name: 'A+A', price: 100, image: './image/a-a.jpg' },
+      { name: 'B+A', price: 110, image: './image/b-a.png' },
+      { name: 'C+A', price: 120, image: './image/c-a.jpg' },
+      { name: 'B+B', price: 130, image: './image/b-b.jpg' },
+      { name: 'C+B', price: 140, image: './image/c-b.jpg' },
+      { name: 'C+C', price: 150, image: './image/c-c.jpg' }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    if (productGrid) {
+      products.forEach(product => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'item';
+        itemDiv.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+          <div class="combo-name">${product.name}</div>
+          <button class="add-button" onclick="addToCart('${product.name}', ${product.price})">Add to list</button>
+        `;
+        productGrid.appendChild(itemDiv);
+      });
+    }
+  });
+  
+</script>
+
+  
+</body>
+</html>
